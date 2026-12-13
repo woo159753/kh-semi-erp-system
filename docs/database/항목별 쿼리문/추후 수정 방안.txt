@@ -1,0 +1,27 @@
+추후 수정 방안
+//상태관리와 useEffect 동시 사용할 경우 useMemo 고려할 필요도 있음
+-useMemo : 계산한 결과를 기억해 두었다가, 지정한 값이 바뀔 때만 다시 계산하는 React Hook
+		useMemo				useEffect
+목적		계산 결과 재사용			외부 작업과 동기화
+반환값	계산된 값				정리 함수 또는 없음
+주 용도	필터링, 정렬, 복잡한 계산		API 요청, 이벤트 등록 등
+실행 시점	렌더링 중				렌더링 후
+
+커스텀훅으로 데이터로드 변경해서 관리를 편하게 하기 => 이거반영
+// CustomHook.js
+export function useFetch(url) {
+  const [data, setData] = useState([]);
+  const load = useCallback(
+    () => axios.get(url).then(r => setData(r.data)).catch(console.log), [url]);
+  useEffect(() => { load(); }, [load]);
+  return [data, load];   // load = 다시 불러오기
+}
+// Main.js
+const [projects, reloadProjects] = useFetch("/projects");
+const [tasks, reloadTasks] = useFetch("/tasks");
+
+//페이지네이션 컴포넌트 분리 및 재사용(페이지 계산 및 페이지 적용만 담당, 현재 페이지 숫자로 반환) => useMemo에 더 적합해보임
+
+//근태관리에 대해 수정 필요
+//직원 관리와 부서 관리를 별도로 나누고 직원과 부서를 참조하는 곳이 많기때문에 데이터관리는 부모에게 넘기기
+//
