@@ -12,9 +12,9 @@ React 기반 ERP 프론트엔드와 연동되는 **Node.js · Express · MySQL �
 |파일 업로드|Multer 2|
 |기타|CORS, nodemon (설치 의존성)|
 
-## 
+## 폴더 구조
 
-폴더 구조
+```text
 backend/
 ├── server.js             # Express 서버, 라우터 연결, 정적 이미지 제공 및 업로드 API
 ├── db.js                 # MySQL 연결
@@ -27,12 +27,12 @@ backend/
 │   ├── update.js         # 수정·승인·반려 API (PUT/PATCH)
 │   ├── delete.js         # 삭제 API (DELETE)
 │   └── login.js          # 중복 확인, 회원가입, 로그인
-└── upload\_img/
+└── upload_img/
     ├── mainImg/          # 상품 대표 이미지
     ├── detailImg/        # 상품 상세 이미지
     ├── preview/          # 레이아웃/미리보기 이미지
     └── review/           # 리뷰 이미지 리소스
-
+```
 
 ## 주요 기능
 
